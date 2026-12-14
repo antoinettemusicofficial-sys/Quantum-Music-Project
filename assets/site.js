@@ -17,6 +17,7 @@
   /* ---- Mobile menu ---- */
   const menu = $("#mobile-menu");
   $$("[data-menu-open]").forEach((b) => b.addEventListener("click", () => { menu.classList.add("open"); lock(true); }));
+  $$("#mobile-menu a").forEach((l) => l.addEventListener("click", () => { menu.classList.remove("open"); lock(false); }));
   $$("[data-menu-close]").forEach((b) => b.addEventListener("click", () => { menu.classList.remove("open"); lock(false); }));
 
   /* ---- Reveal on scroll ---- */
@@ -125,14 +126,15 @@
 
   /* ---- Slide-down pop-up ---- */
   const pop = $("#drop-pop"), tab = $("#pop-tab");
-  function openPop() { if (!pop) return; pop.classList.add("open"); pop.setAttribute("aria-hidden", "false"); tab && tab.classList.remove("show"); lock(true); }
+  function openPop() { if (!pop) return; pop.classList.add("open"); pop.setAttribute("aria-hidden", "false"); tab && tab.classList.remove("show"); lock(true); const c = $(".pop-close", pop); c && c.focus({ preventScroll: true }); }
   function closePop() {
     if (!pop || !pop.classList.contains("open")) return;
     pop.classList.remove("open"); pop.setAttribute("aria-hidden", "true"); lock(false);
     if (store.sget("qmp-pop") !== "done") { store.sset("qmp-pop", "seen"); setTimeout(() => tab && tab.classList.add("show"), 700); }
   }
   const quiet = /(apply|welcome-back|privacy|terms|refunds|contact)\.html$/.test(location.pathname) || /\/(apply|welcome-back|privacy|terms|refunds|contact)$/.test(location.pathname);
-  if (pop && !STILL && !quiet) {
+  const over = pop && pop.dataset.until && new Date() >= new Date(pop.dataset.until + "T00:00");
+  if (pop && !STILL && !quiet && !over) {
     $$("[data-pop-close]", pop).forEach((b) => b.addEventListener("click", closePop));
     tab && tab.addEventListener("click", openPop);
     const state = store.sget("qmp-pop");
