@@ -766,3 +766,8 @@ body.ty { background: var(--ink); min-height: 100vh; margin: 0; overflow-x: hidd
 .poster .pop-close { top: 14px; right: 14px; border-color: var(--ink); color: var(--ink); }
 .poster .pop-close:hover { background: var(--ink); color: var(--paper); }
 @media (prefers-reduced-motion: reduce) { .poster { transition: none; } }
+
+/* Thank-you pages */
+.ty-card .label { justify-content: center; margin-bottom: 16px; }
+.ty-card p:has(+ .ty-note) { margin-bottom: 14px; }
+.ty-card p.ty-note { font-size: 15px; }
