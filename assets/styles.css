@@ -772,5 +772,9 @@ body.ty { background: var(--ink); min-height: 100vh; margin: 0; overflow-x: hidd
 .ty-card p:has(+ .ty-note) { margin-bottom: 14px; }
 .ty-card p.ty-note { font-size: 15px; }
 
-/* Sam sits at the far left of a wide studio shot: crop from the left so he is in frame (2026-12-16) */
-img[src$="mentors/sam-heights-garay.jpg"] { object-position: 4% 40%; }
+/* Footer wordmark: the logo Q stands in for the Q of QUANTUM (2026-12-16). Sized in em so the Q tracks the letters. */
+.foot-brand { font-family: var(--display); font-size: 17.2vw; line-height: .8; align-items: baseline; gap: .02em; }
+@media (min-width: 1440px) { .foot-brand { font-size: 248px; } }
+.foot-brand .foot-word, .foot-brand .foot-word { font-size: 1em; text-transform: uppercase; }
+@media (min-width: 1440px) { .foot-brand .foot-word { font-size: 1em; } .foot-brand img { height: .9em; } }
+.foot-brand img { height: .9em; margin: 0; position: relative; top: .03em; }
