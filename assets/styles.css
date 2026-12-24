@@ -792,6 +792,29 @@ html:not(.rate-on) .r-new, html.rate-on .r-old { display: none; }
 .rp-leap s { opacity: .7; }
 .rp-leap strong { font-size: 20px; }
 .rate-pop p.rp-by { margin: 14px 0 0; font-size: 14px; text-align: center; }
+.rp-close { margin: 0 0 16px; }
+.rp-close strong { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(21px, 6.1vw, 31px); line-height: 1; color: var(--stone); white-space: nowrap; }
+.rate-pop .rp-close p { margin: 8px 0 0; font-size: 15px; line-height: 1.42; }
+.rate-pop .poster { padding-top: 18px; padding-bottom: 18px; }
+.rate-pop .ps-top { padding-bottom: 8px; }
+.rate-pop h2 { padding-top: 14px; font-size: clamp(32px, 9.6vw, 52px); white-space: nowrap; }
+.rp-price { margin-top: 14px; }
+.rp-was { font-size: clamp(50px, 14vw, 76px); }
+.rp-now { font-size: clamp(112px, 34vw, 164px); }
+.rp-now small { font-size: 21px; bottom: -1.1em; }
+.rate-pop p.rp-lock { margin: 30px 0 10px; line-height: 1.3; }
+.rp-leap { padding: 9px 0; margin-bottom: 14px; }
+.rate-pop .btn { padding-top: 13px; padding-bottom: 13px; }
+.rate-pop p.rp-by { margin-top: 9px; font-size: 13px; }
+@media (max-width: 480px) {
+  .rate-pop { padding: 10px; }
+  .rate-pop .poster { max-height: calc(100dvh - 20px); padding: 12px 20px; }
+  .rate-pop .pop-close { top: 8px; right: 10px; width: 42px; height: 42px; }
+  .rate-pop p.rp-lock { font-size: 15px; }
+  .rp-leap { font-size: 13px; padding: 7px 0; margin-bottom: 11px; } .rp-leap b { font-size: 23px; }
+  .rate-pop .rp-close p { font-size: 14px; line-height: 1.36; }
+  .rp-close { margin-bottom: 12px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .rate-pop.open .rp-was::after, .rate-pop.open .rp-now, .rate-pop.open .burst i { animation: none; }
   .rp-was::after { transform: rotate(-20deg); } .rp-now { opacity: 1; transform: rotate(-3deg); }
