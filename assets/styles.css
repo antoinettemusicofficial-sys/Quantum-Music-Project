@@ -767,6 +767,36 @@ body.ty { background: var(--ink); min-height: 100vh; margin: 0; overflow-x: hidd
 .poster .pop-close:hover { background: var(--ink); color: var(--paper); }
 @media (prefers-reduced-motion: reduce) { .poster { transition: none; } }
 
+/* Returning member price drop (2026-12-23): old/new prices switch by date, plus the pop-up */
+html:not(.rate-on) .r-new, html.rate-on .r-old { display: none; }
+.rate-pop .poster { background: var(--ink); color: var(--paper); overflow-x: hidden; }
+.rate-pop .ps-top { color: var(--stone); }
+.rate-pop h2 { border-top-color: var(--stone); font-size: clamp(38px, 10vw, 52px); line-height: .95; }
+.rate-pop .pop-close { border-color: var(--paper); color: var(--paper); }
+.rate-pop .pop-close:hover { background: var(--paper); color: var(--ink); }
+.rp-price { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 22px 0 0; font-family: var(--display); line-height: .8; }
+.rp-was { position: relative; font-size: clamp(56px, 16vw, 84px); color: var(--stone); padding-bottom: .06em; }
+.rp-was::after { content: ""; position: absolute; left: -8%; top: 40%; width: 116%; height: 9px; background: var(--paper); transform: rotate(-20deg) scaleX(0); transform-origin: 0 50%; }
+.rp-now { position: relative; z-index: 1; display: flex; align-items: flex-start; font-size: clamp(150px, 43vw, 220px); background: var(--stone); color: var(--ink); padding: .1em .1em .02em; opacity: 0; transform: scale(1.7) rotate(6deg); }
+.rp-now sup { font-size: .36em; line-height: 1; margin: .02em .06em 0 0; }
+.rp-now small { position: absolute; right: .55em; bottom: -1.05em; font-size: 24px; line-height: 1; letter-spacing: .04em; color: var(--stone); }
+.rate-pop .burst { left: 68%; }
+.rate-pop.open .rp-was::after { animation: rp-slash .4s cubic-bezier(.7,0,.2,1) .9s forwards; }
+.rate-pop.open .rp-now { animation: rp-slam .5s cubic-bezier(.2,1.4,.4,1) 1.35s forwards; }
+.rate-pop.open .burst i { animation: burst 1.1s var(--ease) 1.5s forwards; }
+@keyframes rp-slash { to { transform: rotate(-20deg) scaleX(1); } }
+@keyframes rp-slam { to { opacity: 1; transform: rotate(-3deg); } }
+.rate-pop p.rp-lock { margin: 38px 0 14px; font-size: 17px; text-wrap: balance; font-weight: 600; }
+.rp-leap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; padding: 14px 0; margin-bottom: 18px; border-top: 1px solid var(--line-inv); border-bottom: 1px solid var(--line-inv); font-size: 14px; }
+.rp-leap b { font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1; }
+.rp-leap s { opacity: .7; }
+.rp-leap strong { font-size: 20px; }
+.rate-pop p.rp-by { margin: 14px 0 0; font-size: 14px; text-align: center; }
+@media (prefers-reduced-motion: reduce) {
+  .rate-pop.open .rp-was::after, .rate-pop.open .rp-now, .rate-pop.open .burst i { animation: none; }
+  .rp-was::after { transform: rotate(-20deg); } .rp-now { opacity: 1; transform: rotate(-3deg); }
+}
+
 /* Thank-you pages */
 .ty-card .label { justify-content: center; margin-bottom: 16px; }
 .ty-card p:has(+ .ty-note) { margin-bottom: 14px; }

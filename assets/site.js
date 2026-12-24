@@ -126,23 +126,26 @@
 
   /* ---- Slide-down pop-up ---- */
   const pop = $("#drop-pop"), tab = $("#pop-tab");
+  const popKey = (pop && pop.dataset.key) || "qmp-pop";   // the returning member price pop-up keeps its own "seen" state
   function openPop() { if (!pop) return; pop.classList.add("open"); pop.setAttribute("aria-hidden", "false"); tab && tab.classList.remove("show"); lock(true); const c = $(".pop-close", pop); c && c.focus({ preventScroll: true }); }
   function closePop() {
     if (!pop || !pop.classList.contains("open")) return;
     pop.classList.remove("open"); pop.setAttribute("aria-hidden", "true"); lock(false);
-    if (store.sget("qmp-pop") !== "done") { store.sset("qmp-pop", "seen"); setTimeout(() => tab && tab.classList.add("show"), 700); }
+    if (store.sget(popKey) !== "done") { store.sset(popKey, "seen"); setTimeout(() => tab && tab.classList.add("show"), 700); }
   }
   const quiet = /(apply|welcome-back|privacy|terms|refunds|contact)\.html$/.test(location.pathname) || /\/(apply|welcome-back|privacy|terms|refunds|contact)$/.test(location.pathname);
   const over = pop && pop.dataset.until && new Date() >= new Date(pop.dataset.until + "T00:00");
-  if (pop && !STILL && !quiet && !over) {
+  const from = pop && pop.dataset.from;   // set only on welcome-back: start date, and allowed on a quiet page
+  const early = from && new Date() < new Date(from + "T00:00") && !/[?&]rate/.test(location.search);
+  if (pop && !STILL && (!quiet || from) && !over && !early) {
     $$("[data-pop-close]", pop).forEach((b) => b.addEventListener("click", closePop));
     tab && tab.addEventListener("click", openPop);
-    const state = store.sget("qmp-pop");
+    const state = store.sget(popKey);
     if (!state) {
       let fired = false;
       const fire = () => { if (fired) return; fired = true; window.removeEventListener("scroll", onScroll); openPop(); };
       const onScroll = () => { if (window.scrollY > window.innerHeight * 0.9) fire(); };
-      setTimeout(fire, 6000);
+      setTimeout(fire, +pop.dataset.delay || 6000);
       window.addEventListener("scroll", onScroll, { passive: true });
     } else if (state === "seen") {
       tab && tab.classList.add("show");
